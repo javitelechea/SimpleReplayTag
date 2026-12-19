@@ -1,11 +1,12 @@
-import { t, resolveTagLabel } from './i18n.js?v=22';
+import { t, resolveTagLabel } from './i18n.js?v=24';
 import {
     formatHotkeyDisplay,
     getTagDisplayHotkey,
     isValidTagHotkey,
     normalizeStoredHotkey,
-} from './hotkeys.js?v=22';
-import * as AppState from './state.js?v=22';
+} from './hotkeys.js?v=24';
+import * as AppState from './state.js?v=24';
+import { buildSummary, clipsToCsv, summaryToText } from './summary.js?v=24';
 import {
     deleteUserTemplate,
     duplicateTemplate,
@@ -14,11 +15,11 @@ import {
     getUserTemplates,
     getAllTemplates,
     saveUserTemplate,
-} from './templates.js?v=22';
+} from './templates.js?v=24';
 import {
     $, $$, cloneButtons, downloadBlob, escapeHtml, formatDateTime,
     formatTime, parseVoiceAliases, slugify, uid,
-} from './utils.js?v=22';
+} from './utils.js?v=24';
 
 const HOTKEY_OPTIONS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
@@ -143,6 +144,82 @@ export function showModal(id) {
 
 export function hideModal(id) {
     $(`#${id}`)?.classList.add('hidden');
+}
+
+/* ── Resumen de la sesión ─────────────────────────────── */
+function currentSummary() {
+    const session = AppState.getCurrentSession();
+    if (!session) return null;
+    const summary = buildSummary(session, resolveTagLabel);
+    // El tiempo guardado en la sesión se actualiza solo al persistir; el reloj es la fuente en vivo.
+    summary.elapsedSec = AppState.getClock().now();
+    return { session, summary };
+}
+
+export function openSummary() {
+    const data = currentSummary();
+    if (!data) return;
+    const { summary } = data;
+    const body = $('#summary-body');
+    const hasEvents = summary.totalClips > 0;
+    ['#btn-summary-copy', '#btn-summary-csv'].forEach((sel) => { $(sel).disabled = !hasEvents; });
+    $('#btn-summary-share')?.classList.toggle('hidden', !(hasEvents && navigator.share));
+    if (!hasEvents) {
+        body.innerHTML = `<p class="empty-hint">${escapeHtml(t('summary.empty'))}</p>`;
+    } else {
+        body.innerHTML = `
+            <div class="summary-meta">${escapeHtml(summary.name || t('js.unnamedSession'))} · ${summary.totalClips} ${escapeHtml(t('summary.events'))} · ${escapeHtml(t('summary.duration'))} ${escapeHtml(formatTime(summary.elapsedSec))}</div>
+            ${summary.groups.map((g) => `
+                <section class="summary-group summary-${g.team}">
+                    <h4>${escapeHtml(t(`summary.team.${g.team}`))} <span class="summary-total">${g.total}</span></h4>
+                    <table class="summary-table">
+                        <thead><tr><th>${escapeHtml(t('summary.colTag'))}</th><th>${escapeHtml(t('summary.colCount'))}</th><th>${escapeHtml(t('summary.colTime'))}</th></tr></thead>
+                        <tbody>${g.rows.map((r) => `
+                            <tr><td>${escapeHtml(r.label)}</td><td>${r.count}</td><td>${escapeHtml(formatTime(r.seconds))}</td></tr>`).join('')}
+                        </tbody>
+                    </table>
+                </section>`).join('')}`;
+    }
+    showModal('modal-summary');
+}
+
+export function closeSummary() {
+    hideModal('modal-summary');
+}
+
+export async function copySummaryText() {
+    const data = currentSummary();
+    if (!data) return;
+    const text = summaryToText(data.summary, t);
+    try {
+        await navigator.clipboard.writeText(text);
+    } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.cssText = 'position:fixed;opacity:0;';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (_) { /* noop */ }
+        ta.remove();
+        if (!ok) { toast(t('toast.summaryCopyError'), 'error'); return; }
+    }
+    toast(t('toast.summaryCopied'), 'success');
+}
+
+export async function shareSummaryText() {
+    const data = currentSummary();
+    if (!data || !navigator.share) return;
+    try {
+        await navigator.share({ title: data.summary.name, text: summaryToText(data.summary, t) });
+    } catch (_) { /* el usuario canceló */ }
+}
+
+export function downloadSummaryCsv() {
+    const data = currentSummary();
+    if (!data) return;
+    const csv = clipsToCsv(data.session, resolveTagLabel, t);
+    downloadBlob(csv, `${slugify(data.session.name) || 'sesion'}.csv`, 'text/csv;charset=utf-8');
 }
 
 export function renderHome() {

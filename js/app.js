@@ -1,12 +1,12 @@
-import { applyTranslations, getLang, getSpeechLang, onLangChange, setLang, t } from './i18n.js?v=22';
-import { eventToTagHotkey } from './hotkeys.js?v=22';
-import { createVoiceTagController, isSpeechRecognitionSupported } from './voiceTagging.js?v=22';
-import { ExportManager } from './export.js?v=22';
-import { downloadBackup, importBackup } from './backup.js?v=22';
-import * as AppState from './state.js?v=22';
-import * as UI from './ui.js?v=22';
-import { getAllTemplates, parseTemplateJson, saveUserTemplate } from './templates.js?v=22';
-import { $, slugify } from './utils.js?v=22';
+import { applyTranslations, getLang, getSpeechLang, onLangChange, setLang, t } from './i18n.js?v=24';
+import { eventToTagHotkey } from './hotkeys.js?v=24';
+import { createVoiceTagController, isSpeechRecognitionSupported } from './voiceTagging.js?v=24';
+import { ExportManager } from './export.js?v=24';
+import { downloadBackup, importBackup } from './backup.js?v=24';
+import * as AppState from './state.js?v=24';
+import * as UI from './ui.js?v=24';
+import { getAllTemplates, parseTemplateJson, saveUserTemplate } from './templates.js?v=24';
+import { $, slugify } from './utils.js?v=24';
 
 let wakeLock = null;
 let clockTimer = null;
@@ -247,6 +247,12 @@ function wireSession() {
         UI.renderTagButtons();
     });
     $('#btn-export-xml')?.addEventListener('click', exportCurrentXml);
+    $('#btn-summary')?.addEventListener('click', () => UI.openSummary());
+    $('#btn-summary-close')?.addEventListener('click', () => UI.closeSummary());
+    document.querySelectorAll('[data-close-summary]').forEach((el) => el.addEventListener('click', () => UI.closeSummary()));
+    $('#btn-summary-copy')?.addEventListener('click', () => UI.copySummaryText());
+    $('#btn-summary-share')?.addEventListener('click', () => UI.shareSummaryText());
+    $('#btn-summary-csv')?.addEventListener('click', () => UI.downloadSummaryCsv());
     $('#btn-toggle-tag-editor')?.addEventListener('click', () => UI.openActiveBoardEditor());
     $('#btn-toggle-events')?.addEventListener('click', () => {
         const rail = $('#event-rail');
