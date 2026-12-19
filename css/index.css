@@ -83,29 +83,31 @@ input, select { font-family: inherit; }
 .header-left { cursor: pointer; min-width: 0; }
 .header-left:hover { opacity: 0.85; }
 
-.logo-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #6366f1, #8f5cff);
-  display: grid;
-  place-items: center;
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.72rem;
-  flex-shrink: 0;
-}
+.logo-icon { flex-shrink: 0; display: block; }
 
 .app-title {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 1.1rem;
+  font-family: 'Aldrich', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 1.25rem;
   font-weight: 400;
   letter-spacing: -0.3px;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
 }
 .app-title-simple { color: #fff; }
 .app-title-replay { color: #8f5cff; }
-.app-title-tag { color: var(--accent2); margin-left: 6px; font-size: 0.78rem; letter-spacing: 0.08em; }
+.app-title-tag {
+  margin-left: 8px;
+  padding: 2px 7px 1px;
+  border-radius: 999px;
+  background: #fbbf24;
+  color: #2b1b00;
+  font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  font-weight: 900;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+}
 
 .btn {
   display: inline-flex;

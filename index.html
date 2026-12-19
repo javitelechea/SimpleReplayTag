@@ -9,15 +9,18 @@
   <meta name="theme-color" content="#0f1117" />
   <title>Simple Replay Tag</title>
   <meta name="description" content="Botonera de tagging en vivo para Simple Replay. Ventanas de código, reloj de sesión y export XML." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aldrich&display=swap" rel="stylesheet" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
-  <link rel="stylesheet" href="css/index.css?v=15" />
+  <link rel="stylesheet" href="css/index.css?v=19" />
 </head>
 <body>
   <header id="app-header">
     <div class="header-left" id="logo-home" title="Ir al inicio" data-i18n-title="header.goHome">
-      <div class="logo-mark" aria-hidden="true">SR</div>
+      <img class="logo-icon" src="assets/logo-arrow.svg" width="28" height="28" alt="Simple Replay" />
       <h1 class="app-title header-title-full">
         <span class="app-title-simple">simple</span><span class="app-title-replay">replay</span><span class="app-title-tag">TAG</span>
       </h1>
@@ -205,6 +208,6 @@
     <span data-i18n="voiceTag.listening">Escuchando… decí el nombre de la etiqueta</span>
   </div>
 
-  <script type="module" src="js/main.js?v=15"></script>
+  <script type="module" src="js/main.js?v=19"></script>
 </body>
 </html>

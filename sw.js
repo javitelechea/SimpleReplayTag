@@ -1,9 +1,9 @@
-const CACHE = 'srt-v15';
+const CACHE = 'srt-v19';
 const ASSETS = [
   './',
   './index.html',
-  './css/index.css?v=15',
-  './js/main.js?v=15',
+  './css/index.css?v=19',
+  './js/main.js?v=19',
   './js/app.js',
   './js/ui.js',
   './js/state.js',
@@ -18,6 +18,7 @@ const ASSETS = [
   './js/sessionClock.js',
   './manifest.webmanifest',
   './assets/icon.svg',
+  './assets/logo-arrow.svg',
 ];
 
 self.addEventListener('install', (event) => {
