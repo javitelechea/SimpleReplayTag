@@ -1,8 +1,8 @@
-import { SessionClock } from './sessionClock.js';
-import { Storage } from './storage.js';
-import { cloneButtons, uid } from './utils.js';
-import { cloneTemplate, getSystemTemplates, normalizeButton, ensureHockeyEspecial } from './templates.js';
-import { t } from './i18n.js';
+import { SessionClock } from './sessionClock.js?v=22';
+import { Storage } from './storage.js?v=22';
+import { cloneButtons, uid } from './utils.js?v=22';
+import { cloneTemplate, getSystemTemplates, normalizeButton, ensureHockeyEspecial } from './templates.js?v=22';
+import { t } from './i18n.js?v=22';
 
 const listeners = new Map();
 const clock = new SessionClock();
@@ -381,10 +381,21 @@ export function undoLastClip() {
 }
 
 export function deleteClip(id) {
-    if (!state.currentSession) return;
-    state.currentSession.clips = state.currentSession.clips.filter((c) => c.id !== id);
+    if (!state.currentSession) return null;
+    const index = state.currentSession.clips.findIndex((c) => c.id === id);
+    if (index < 0) return null;
+    const [clip] = state.currentSession.clips.splice(index, 1);
     persistCurrentSession();
     emit('clipsUpdated', state.currentSession.clips);
+    return { clip, index };
+}
+
+export function restoreClip(clip, index) {
+    if (!state.currentSession || !clip) return;
+    const clips = state.currentSession.clips;
+    clips.splice(Math.max(0, Math.min(index, clips.length)), 0, clip);
+    persistCurrentSession();
+    emit('clipsUpdated', clips);
 }
 
 export function setTagEditMode(onOff) {

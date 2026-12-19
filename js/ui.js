@@ -1,11 +1,11 @@
-import { t, resolveTagLabel } from './i18n.js';
+import { t, resolveTagLabel } from './i18n.js?v=22';
 import {
     formatHotkeyDisplay,
     getTagDisplayHotkey,
     isValidTagHotkey,
     normalizeStoredHotkey,
-} from './hotkeys.js';
-import * as AppState from './state.js';
+} from './hotkeys.js?v=22';
+import * as AppState from './state.js?v=22';
 import {
     deleteUserTemplate,
     duplicateTemplate,
@@ -14,11 +14,11 @@ import {
     getUserTemplates,
     getAllTemplates,
     saveUserTemplate,
-} from './templates.js';
+} from './templates.js?v=22';
 import {
     $, $$, cloneButtons, downloadBlob, escapeHtml, formatDateTime,
     formatTime, parseVoiceAliases, slugify, uid,
-} from './utils.js';
+} from './utils.js?v=22';
 
 const HOTKEY_OPTIONS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
@@ -31,14 +31,57 @@ let _bbEditorCreateRow = null;
 let _bbEditorId = null;
 let _bbEditorDirty = false;
 
-function toast(message, type = 'info') {
+function toast(message, type = 'info', { actionLabel, onAction, duration } = {}) {
     const host = $('#toast-container');
     if (!host) return;
     const el = document.createElement('div');
     el.className = `toast ${type}`;
-    el.textContent = message;
+    const msg = document.createElement('span');
+    msg.textContent = message;
+    el.appendChild(msg);
+    const hasAction = typeof onAction === 'function';
+    const ms = duration || (hasAction ? 6000 : 2500);
+    if (hasAction) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'toast-action';
+        btn.textContent = actionLabel || t('toast.undo');
+        btn.addEventListener('click', () => {
+            el.remove();
+            onAction();
+        });
+        el.appendChild(btn);
+    }
+    el.style.animation = `toastIn 0.3s ease, toastOut 0.3s ease ${Math.max(0, ms - 300)}ms forwards`;
     host.appendChild(el);
-    setTimeout(() => el.remove(), 2500);
+    setTimeout(() => el.remove(), ms);
+}
+
+/** Último evento registrado, siempre a la vista junto al reloj. */
+export function renderLastTag() {
+    const el = $('#last-tag');
+    if (!el) return;
+    const session = AppState.getCurrentSession();
+    const clips = session?.clips || [];
+    const clip = clips[clips.length - 1];
+    if (!clip) {
+        el.textContent = '';
+        el.classList.add('hidden');
+        el.dataset.clipId = '';
+        return;
+    }
+    const tag = AppState.getTagType(clip.tag_type_id);
+    const label = tag ? resolveTagLabel(tag) : clip.tag_type_id;
+    const key = clip.is_open ? 'session.lastTagOpen' : 'session.lastTag';
+    el.textContent = t(key, { label, time: formatTime(clip.t_sec) });
+    el.classList.remove('hidden');
+    el.classList.toggle('is-rival', !!tag && tag.row === 'bottom');
+    if (el.dataset.clipId !== clip.id + (clip.is_open ? ':open' : '')) {
+        el.dataset.clipId = clip.id + (clip.is_open ? ':open' : '');
+        el.classList.remove('is-pulse');
+        void el.offsetWidth;
+        el.classList.add('is-pulse');
+    }
 }
 
 function setToggleGroup(root, hiddenId, value) {
@@ -189,6 +232,7 @@ export function renderEvents() {
     const list = $('#event-list');
     const session = AppState.getCurrentSession();
     const clips = [...(session?.clips || [])].reverse();
+    renderLastTag();
     if (!clips.length) {
         list.innerHTML = `<p class="empty-hint">${escapeHtml(t('session.noEvents'))}</p>`;
         return;

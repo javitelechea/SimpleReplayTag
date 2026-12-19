@@ -8,14 +8,14 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0f1117" />
   <title>Simple Replay Tag</title>
-  <meta name="description" content="Botonera de tagging en vivo para Simple Replay. Ventanas de código, reloj de sesión y export XML." />
+  <meta name="description" content="Botonera de tagging en vivo para Simple Replay. Plantillas, reloj de sesión y export XML." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Aldrich&display=swap" rel="stylesheet" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
-  <link rel="stylesheet" href="css/index.css?v=19" />
+  <link rel="stylesheet" href="css/index.css?v=22" />
 </head>
 <body>
   <header id="app-header">
@@ -30,7 +30,7 @@
         <button type="button" id="btn-lang-es" data-lang="es">ES</button>
         <button type="button" id="btn-lang-en" data-lang="en">EN</button>
       </div>
-      <button id="btn-open-buttonboards" type="button" class="btn btn-ghost btn-sm" data-i18n="menu.codeWindows">Ventanas de código</button>
+      <button id="btn-open-buttonboards" type="button" class="btn btn-ghost btn-sm" data-i18n="menu.codeWindows">Plantillas</button>
     </div>
   </header>
 
@@ -38,13 +38,13 @@
     <section id="view-home" class="view home-view">
       <div class="home-hero">
         <div class="card">
-          <h2 data-i18n="home.activeBoard">Ventana activa</h2>
+          <h2 data-i18n="home.activeBoard">Plantilla activa</h2>
           <div id="home-board-name" class="board-name"></div>
           <div id="home-board-preview" class="board-preview"></div>
           <div class="home-actions">
             <button id="btn-new-session" type="button" class="btn btn-primary" data-i18n="home.newSession">Nueva sesión</button>
-            <button id="btn-home-edit-board" type="button" class="btn btn-outline" data-i18n="home.editBoard">Editar botonera</button>
-            <button id="btn-home-boards" type="button" class="btn btn-outline" data-i18n="home.codeWindows">Ventanas de código</button>
+            <button id="btn-home-edit-board" type="button" class="btn btn-outline" data-i18n="home.editBoard">Editar plantilla</button>
+            <button id="btn-home-boards" type="button" class="btn btn-outline" data-i18n="home.codeWindows">Plantillas</button>
           </div>
         </div>
         <div class="card">
@@ -67,6 +67,7 @@
           <div>
             <div id="clock-display" class="clock-display">0:00.0</div>
             <div id="clock-status" class="clock-status" data-i18n="session.idleHint">Iniciá el reloj para taggear</div>
+            <div id="last-tag" class="last-tag hidden" aria-live="polite"></div>
           </div>
           <button id="btn-clock-start" type="button" class="btn btn-success btn-sm" data-i18n="session.start">Iniciar</button>
           <button id="btn-clock-pause" type="button" class="btn btn-outline btn-sm hidden" data-i18n="session.pause">Pausar</button>
@@ -151,7 +152,7 @@
     <div class="modal-box modal-md" id="modal-buttonboards-box">
       <div id="bb-browser" class="bb-browser">
         <div class="bb-modal-header">
-          <h3><span data-i18n="bb.title">Ventanas de código</span></h3>
+          <h3><span data-i18n="bb.title">Plantillas</span></h3>
           <button id="btn-close-buttonboards" type="button" class="btn btn-ghost btn-sm" style="margin-left:auto;" data-i18n-aria="generic.close">✕</button>
         </div>
         <div class="bb-section">
@@ -165,7 +166,7 @@
         </div>
         <div class="bb-section bb-save-section">
           <button id="btn-bb-save-as-template" type="button" class="btn btn-sm btn-outline" style="width:100%;">
-            <span data-i18n="bb.saveCurrentAsTemplate">Guardar ventana de código actual como template</span>
+            <span data-i18n="bb.saveCurrentAsTemplate">Guardar la plantilla actual como nueva</span>
           </button>
           <div style="display:flex;gap:8px;">
             <button id="btn-bb-import" type="button" class="btn btn-sm btn-ghost" data-i18n="bb.import">Importar JSON</button>
@@ -208,6 +209,6 @@
     <span data-i18n="voiceTag.listening">Escuchando… decí el nombre de la etiqueta</span>
   </div>
 
-  <script type="module" src="js/main.js?v=19"></script>
+  <script type="module" src="js/main.js?v=22"></script>
 </body>
 </html>

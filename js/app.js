@@ -1,12 +1,12 @@
-import { applyTranslations, getLang, getSpeechLang, onLangChange, setLang, t } from './i18n.js';
-import { eventToTagHotkey } from './hotkeys.js';
-import { createVoiceTagController, isSpeechRecognitionSupported } from './voiceTagging.js';
-import { ExportManager } from './export.js';
-import { downloadBackup, importBackup } from './backup.js';
-import * as AppState from './state.js';
-import * as UI from './ui.js';
-import { getAllTemplates, parseTemplateJson, saveUserTemplate } from './templates.js';
-import { $, slugify } from './utils.js';
+import { applyTranslations, getLang, getSpeechLang, onLangChange, setLang, t } from './i18n.js?v=22';
+import { eventToTagHotkey } from './hotkeys.js?v=22';
+import { createVoiceTagController, isSpeechRecognitionSupported } from './voiceTagging.js?v=22';
+import { ExportManager } from './export.js?v=22';
+import { downloadBackup, importBackup } from './backup.js?v=22';
+import * as AppState from './state.js?v=22';
+import * as UI from './ui.js?v=22';
+import { getAllTemplates, parseTemplateJson, saveUserTemplate } from './templates.js?v=22';
+import { $, slugify } from './utils.js?v=22';
 
 let wakeLock = null;
 let clockTimer = null;
@@ -185,10 +185,17 @@ function wireHome() {
         if (delBtn) {
             const id = delBtn.dataset.id;
             queueMicrotask(() => {
-                if (!confirm(t('bb.confirmDeleteSession'))) return;
+                const removed = AppState.getSessions().find((s) => s.id === id);
+                if (!removed) return;
+                const copy = JSON.parse(JSON.stringify(removed));
                 AppState.deleteSession(id);
-                UI.toast(t('toast.sessionDeleted'), 'success');
                 UI.renderHome();
+                UI.toast(t('toast.sessionDeleted'), 'success', {
+                    onAction: () => {
+                        AppState.mergeSessions([copy]);
+                        UI.renderHome();
+                    },
+                });
             });
         }
     });
@@ -208,7 +215,24 @@ function wireSession() {
         syncWakeLock();
         UI.renderClock();
     });
-    $('#btn-clock-stop')?.addEventListener('click', () => {
+    let stopArmTimer = null;
+    const stopBtn = $('#btn-clock-stop');
+    const disarmStop = () => {
+        clearTimeout(stopArmTimer);
+        stopArmTimer = null;
+        if (!stopBtn) return;
+        stopBtn.classList.remove('is-armed');
+        stopBtn.textContent = t('session.stop');
+    };
+    stopBtn?.addEventListener('click', () => {
+        if (!stopArmTimer) {
+            // Primer toque: pide confirmar para no cortar la sesión por error.
+            stopBtn.classList.add('is-armed');
+            stopBtn.textContent = t('session.stopConfirm');
+            stopArmTimer = setTimeout(disarmStop, 3000);
+            return;
+        }
+        disarmStop();
         AppState.stopClock();
         stopVoice({ abort: true, silent: true });
         syncWakeLock();
@@ -233,10 +257,17 @@ function wireSession() {
     $('#event-list')?.addEventListener('click', (e) => {
         const btn = e.target.closest('.btn-delete-clip');
         if (!btn) return;
-        AppState.deleteClip(btn.dataset.id);
-        UI.toast(t('toast.clipDeleted'), 'success');
+        const removed = AppState.deleteClip(btn.dataset.id);
+        if (!removed) return;
         UI.renderEvents();
         UI.renderTagButtons();
+        UI.toast(t('toast.clipDeleted'), 'success', {
+            onAction: () => {
+                AppState.restoreClip(removed.clip, removed.index);
+                UI.renderEvents();
+                UI.renderTagButtons();
+            },
+        });
     });
     UI.wireInlineEditor();
 }
