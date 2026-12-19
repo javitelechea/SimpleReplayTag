@@ -1,6 +1,6 @@
-import { getBuiltinTagLabel, t } from './i18n.js?v=25';
-import { Storage } from './storage.js?v=25';
-import { cloneButtons, uid, slugify } from './utils.js?v=25';
+import { getBuiltinTagLabel, t } from './i18n.js?v=26';
+import { Storage } from './storage.js?v=26';
+import { cloneButtons, uid, slugify } from './utils.js?v=26';
 
 function hockeyButtons() {
     return [
@@ -23,24 +23,25 @@ function hockeyButtons() {
 
 function footballButtons() {
     return [
-        { id: 'fb-inicio', key: 'fb_inicio', label: getBuiltinTagLabel('fb_inicio'), row: 'top', pre_sec: 2, post_sec: 12, order: 0 },
-        { id: 'fb-desarrollo', key: 'fb_desarrollo', label: getBuiltinTagLabel('fb_desarrollo'), row: 'top', pre_sec: 3, post_sec: 8, order: 1 },
-        { id: 'fb-llegadas', key: 'fb_llegadas', label: getBuiltinTagLabel('fb_llegadas'), row: 'top', pre_sec: 10, post_sec: 3, order: 2 },
-        { id: 'fb-transicion', key: 'fb_transicion', label: getBuiltinTagLabel('fb_transicion'), row: 'top', pre_sec: 4, post_sec: 8, order: 3 },
-        { id: 'fb-gol', key: 'fb_gol', label: getBuiltinTagLabel('fb_gol'), row: 'top', pre_sec: 10, post_sec: 3, order: 4 },
-        { id: 'fb-sda', key: 'fb_sda', label: getBuiltinTagLabel('fb_sda'), row: 'top', pre_sec: 2, post_sec: 10, order: 5 },
-        { id: 'fb-corner', key: 'fb_corner', label: getBuiltinTagLabel('fb_corner'), row: 'top', pre_sec: 2, post_sec: 6, order: 6 },
-        { id: 'fb-tl', key: 'fb_tl', label: getBuiltinTagLabel('fb_tl'), row: 'top', pre_sec: 2, post_sec: 6, order: 7 },
-        { id: 'fb-lateral', key: 'fb_lateral', label: getBuiltinTagLabel('fb_lateral'), row: 'top', pre_sec: 2, post_sec: 6, order: 8 },
-        { id: 'fb-r-inicio', key: 'fb_r_inicio', label: getBuiltinTagLabel('fb_r_inicio'), row: 'bottom', pre_sec: 2, post_sec: 12, order: 9 },
-        { id: 'fb-r-desarrollo', key: 'fb_r_desarrollo', label: getBuiltinTagLabel('fb_r_desarrollo'), row: 'bottom', pre_sec: 3, post_sec: 8, order: 10 },
-        { id: 'fb-r-llegadas', key: 'fb_r_llegadas', label: getBuiltinTagLabel('fb_r_llegadas'), row: 'bottom', pre_sec: 10, post_sec: 3, order: 11 },
-        { id: 'fb-r-transicion', key: 'fb_r_transicion', label: getBuiltinTagLabel('fb_r_transicion'), row: 'bottom', pre_sec: 4, post_sec: 8, order: 12 },
-        { id: 'fb-r-gol', key: 'fb_r_gol', label: getBuiltinTagLabel('fb_r_gol'), row: 'bottom', pre_sec: 10, post_sec: 3, order: 13 },
-        { id: 'fb-r-sda', key: 'fb_r_sda', label: getBuiltinTagLabel('fb_r_sda'), row: 'bottom', pre_sec: 2, post_sec: 10, order: 14 },
-        { id: 'fb-r-corner', key: 'fb_r_corner', label: getBuiltinTagLabel('fb_r_corner'), row: 'bottom', pre_sec: 2, post_sec: 6, order: 15 },
-        { id: 'fb-r-tl', key: 'fb_r_tl', label: getBuiltinTagLabel('fb_r_tl'), row: 'bottom', pre_sec: 2, post_sec: 6, order: 16 },
-        { id: 'fb-r-lateral', key: 'fb_r_lateral', label: getBuiltinTagLabel('fb_r_lateral'), row: 'bottom', pre_sec: 2, post_sec: 6, order: 17 },
+        { id: 'tag-start', key: 'start', label: getBuiltinTagLabel('start'), row: 'top', pre_sec: 0, post_sec: 1, order: 0 },
+        { id: 'fb-inicio', key: 'fb_inicio', label: getBuiltinTagLabel('fb_inicio'), row: 'top', pre_sec: 2, post_sec: 12, order: 1 },
+        { id: 'fb-desarrollo', key: 'fb_desarrollo', label: getBuiltinTagLabel('fb_desarrollo'), row: 'top', pre_sec: 3, post_sec: 8, order: 2 },
+        { id: 'fb-llegadas', key: 'fb_llegadas', label: getBuiltinTagLabel('fb_llegadas'), row: 'top', pre_sec: 10, post_sec: 3, order: 3 },
+        { id: 'fb-transicion', key: 'fb_transicion', label: getBuiltinTagLabel('fb_transicion'), row: 'top', pre_sec: 4, post_sec: 8, order: 4 },
+        { id: 'fb-gol', key: 'fb_gol', label: getBuiltinTagLabel('fb_gol'), row: 'top', pre_sec: 10, post_sec: 3, order: 5 },
+        { id: 'fb-sda', key: 'fb_sda', label: getBuiltinTagLabel('fb_sda'), row: 'top', pre_sec: 2, post_sec: 10, order: 6 },
+        { id: 'fb-corner', key: 'fb_corner', label: getBuiltinTagLabel('fb_corner'), row: 'top', pre_sec: 2, post_sec: 6, order: 7 },
+        { id: 'fb-tl', key: 'fb_tl', label: getBuiltinTagLabel('fb_tl'), row: 'top', pre_sec: 2, post_sec: 6, order: 8 },
+        { id: 'fb-lateral', key: 'fb_lateral', label: getBuiltinTagLabel('fb_lateral'), row: 'top', pre_sec: 2, post_sec: 6, order: 9 },
+        { id: 'fb-r-inicio', key: 'fb_r_inicio', label: getBuiltinTagLabel('fb_r_inicio'), row: 'bottom', pre_sec: 2, post_sec: 12, order: 10 },
+        { id: 'fb-r-desarrollo', key: 'fb_r_desarrollo', label: getBuiltinTagLabel('fb_r_desarrollo'), row: 'bottom', pre_sec: 3, post_sec: 8, order: 11 },
+        { id: 'fb-r-llegadas', key: 'fb_r_llegadas', label: getBuiltinTagLabel('fb_r_llegadas'), row: 'bottom', pre_sec: 10, post_sec: 3, order: 12 },
+        { id: 'fb-r-transicion', key: 'fb_r_transicion', label: getBuiltinTagLabel('fb_r_transicion'), row: 'bottom', pre_sec: 4, post_sec: 8, order: 13 },
+        { id: 'fb-r-gol', key: 'fb_r_gol', label: getBuiltinTagLabel('fb_r_gol'), row: 'bottom', pre_sec: 10, post_sec: 3, order: 14 },
+        { id: 'fb-r-sda', key: 'fb_r_sda', label: getBuiltinTagLabel('fb_r_sda'), row: 'bottom', pre_sec: 2, post_sec: 10, order: 15 },
+        { id: 'fb-r-corner', key: 'fb_r_corner', label: getBuiltinTagLabel('fb_r_corner'), row: 'bottom', pre_sec: 2, post_sec: 6, order: 16 },
+        { id: 'fb-r-tl', key: 'fb_r_tl', label: getBuiltinTagLabel('fb_r_tl'), row: 'bottom', pre_sec: 2, post_sec: 6, order: 17 },
+        { id: 'fb-r-lateral', key: 'fb_r_lateral', label: getBuiltinTagLabel('fb_r_lateral'), row: 'bottom', pre_sec: 2, post_sec: 6, order: 18 },
     ].map((b) => ({ captureMode: 'fixed', hotkey: '', voiceAliases: [], ...b }));
 }
 
@@ -149,6 +150,18 @@ export function normalizeButton(btn, index = 0) {
         order: Number.isFinite(btn.order) ? btn.order : index,
         isHidden: !!btn.isHidden,
     };
+}
+
+/** Pro alinea el video con el tag "Start": las botoneras de fútbol guardadas antes no lo tenían. */
+export function ensureFootballStart(buttons, sourceTemplateId) {
+    const list = Array.isArray(buttons) ? buttons : [];
+    if (sourceTemplateId !== 'builtin-football') return list;
+    if (list.some((b) => b.id === 'tag-start' || b.key === 'start')) return list;
+    const start = normalizeButton({
+        id: 'tag-start', key: 'start', label: getBuiltinTagLabel('start'),
+        row: 'top', pre_sec: 0, post_sec: 1,
+    });
+    return [start, ...list].map((b, i) => ({ ...b, order: i }));
 }
 
 export function ensureHockeyEspecial(buttons) {

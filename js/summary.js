@@ -2,7 +2,7 @@
    Simple Replay Tag — Resumen de la sesión
    Funciones puras: conteos por tag y equipo, texto para compartir y CSV.
    ═══════════════════════════════════════════ */
-import { formatTime } from './utils.js?v=25';
+import { formatTime } from './utils.js?v=26';
 
 const NEUTRAL_KEYS = new Set(['start', 'especial']);
 

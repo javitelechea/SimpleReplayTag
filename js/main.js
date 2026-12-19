@@ -1,5 +1,5 @@
-import { detectLang, setLang } from './i18n.js?v=25';
-import { initApp } from './app.js?v=25';
+import { detectLang, setLang } from './i18n.js?v=26';
+import { initApp } from './app.js?v=26';
 
 setLang(detectLang());
 initApp();

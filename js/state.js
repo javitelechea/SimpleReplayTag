@@ -1,8 +1,8 @@
-import { SessionClock } from './sessionClock.js?v=25';
-import { Storage } from './storage.js?v=25';
-import { cloneButtons, uid } from './utils.js?v=25';
-import { cloneTemplate, getSystemTemplates, normalizeButton, ensureHockeyEspecial } from './templates.js?v=25';
-import { t } from './i18n.js?v=25';
+import { SessionClock } from './sessionClock.js?v=26';
+import { Storage } from './storage.js?v=26';
+import { cloneButtons, uid } from './utils.js?v=26';
+import { cloneTemplate, getSystemTemplates, normalizeButton, ensureHockeyEspecial, ensureFootballStart } from './templates.js?v=26';
+import { t } from './i18n.js?v=26';
 
 const listeners = new Map();
 const clock = new SessionClock();
@@ -122,7 +122,10 @@ export function initState() {
     state.sessions = Storage.getSessions();
     const storedBoard = Storage.getActiveBoard();
     if (storedBoard?.buttons?.length) {
-        const buttons = ensureHockeyEspecial(storedBoard.buttons.map(normalizeButton));
+        const buttons = ensureFootballStart(
+            ensureHockeyEspecial(storedBoard.buttons.map(normalizeButton)),
+            storedBoard.sourceTemplateId,
+        );
         state.activeBoard = {
             ...storedBoard,
             buttons,
