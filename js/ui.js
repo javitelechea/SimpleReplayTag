@@ -1,12 +1,12 @@
-import { t, resolveTagLabel } from './i18n.js?v=24';
+import { t, resolveTagLabel } from './i18n.js?v=25';
 import {
     formatHotkeyDisplay,
     getTagDisplayHotkey,
     isValidTagHotkey,
     normalizeStoredHotkey,
-} from './hotkeys.js?v=24';
-import * as AppState from './state.js?v=24';
-import { buildSummary, clipsToCsv, summaryToText } from './summary.js?v=24';
+} from './hotkeys.js?v=25';
+import * as AppState from './state.js?v=25';
+import { buildSummary, clipsToCsv, summaryToText } from './summary.js?v=25';
 import {
     deleteUserTemplate,
     duplicateTemplate,
@@ -15,11 +15,11 @@ import {
     getUserTemplates,
     getAllTemplates,
     saveUserTemplate,
-} from './templates.js?v=24';
+} from './templates.js?v=25';
 import {
     $, $$, cloneButtons, downloadBlob, escapeHtml, formatDateTime,
     formatTime, parseVoiceAliases, slugify, uid,
-} from './utils.js?v=24';
+} from './utils.js?v=25';
 
 const HOTKEY_OPTIONS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
@@ -162,7 +162,7 @@ export function openSummary() {
     const { summary } = data;
     const body = $('#summary-body');
     const hasEvents = summary.totalClips > 0;
-    ['#btn-summary-copy', '#btn-summary-csv'].forEach((sel) => { $(sel).disabled = !hasEvents; });
+    ['#btn-summary-copy', '#btn-summary-csv', '#btn-summary-pro'].forEach((sel) => { $(sel).disabled = !hasEvents; });
     $('#btn-summary-share')?.classList.toggle('hidden', !(hasEvents && navigator.share));
     if (!hasEvents) {
         body.innerHTML = `<p class="empty-hint">${escapeHtml(t('summary.empty'))}</p>`;

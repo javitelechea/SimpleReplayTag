@@ -854,3 +854,12 @@ body.botonera-cols .tag-reorder-btn[data-dir="1"]::before { content: '↓'; }
 .summary-table th:nth-child(n+2), .summary-table td:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; width: 20%; }
 .summary-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .summary-actions .btn { min-height: 44px; }
+
+.summary-pro { margin-bottom: 14px; padding: 12px; border: 1px solid rgba(143, 92, 255, 0.35); border-radius: var(--r-md); background: rgba(143, 92, 255, 0.07); }
+.summary-pro h4 { font-size: 0.85rem; margin-bottom: 6px; color: #c4b5fd; }
+.summary-pro-steps { margin: 0 0 6px 18px; font-size: 0.82rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 2px; }
+.summary-pro-note { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 10px; }
+.summary-pro .btn { min-height: 44px; }
+.home-footer { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 20px 12px 8px; font-size: 0.78rem; color: var(--text-muted); }
+.home-footer a { color: var(--text-secondary); text-decoration: none; }
+.home-footer a:hover { color: #c4b5fd; text-decoration: underline; }

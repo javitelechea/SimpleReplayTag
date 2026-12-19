@@ -1,8 +1,8 @@
-import { SessionClock } from './sessionClock.js?v=24';
-import { Storage } from './storage.js?v=24';
-import { cloneButtons, uid } from './utils.js?v=24';
-import { cloneTemplate, getSystemTemplates, normalizeButton, ensureHockeyEspecial } from './templates.js?v=24';
-import { t } from './i18n.js?v=24';
+import { SessionClock } from './sessionClock.js?v=25';
+import { Storage } from './storage.js?v=25';
+import { cloneButtons, uid } from './utils.js?v=25';
+import { cloneTemplate, getSystemTemplates, normalizeButton, ensureHockeyEspecial } from './templates.js?v=25';
+import { t } from './i18n.js?v=25';
 
 const listeners = new Map();
 const clock = new SessionClock();

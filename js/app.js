@@ -1,12 +1,12 @@
-import { applyTranslations, getLang, getSpeechLang, onLangChange, setLang, t } from './i18n.js?v=24';
-import { eventToTagHotkey } from './hotkeys.js?v=24';
-import { createVoiceTagController, isSpeechRecognitionSupported } from './voiceTagging.js?v=24';
-import { ExportManager } from './export.js?v=24';
-import { downloadBackup, importBackup } from './backup.js?v=24';
-import * as AppState from './state.js?v=24';
-import * as UI from './ui.js?v=24';
-import { getAllTemplates, parseTemplateJson, saveUserTemplate } from './templates.js?v=24';
-import { $, slugify } from './utils.js?v=24';
+import { applyTranslations, getLang, getSpeechLang, onLangChange, setLang, t } from './i18n.js?v=25';
+import { eventToTagHotkey } from './hotkeys.js?v=25';
+import { createVoiceTagController, isSpeechRecognitionSupported } from './voiceTagging.js?v=25';
+import { ExportManager } from './export.js?v=25';
+import { downloadBackup, importBackup } from './backup.js?v=25';
+import * as AppState from './state.js?v=25';
+import * as UI from './ui.js?v=25';
+import { getAllTemplates, parseTemplateJson, saveUserTemplate } from './templates.js?v=25';
+import { $, slugify } from './utils.js?v=25';
 
 let wakeLock = null;
 let clockTimer = null;
@@ -109,13 +109,16 @@ function stopClockTick() {
     clockTimer = null;
 }
 
+const PRO_APP_URL = 'https://simplereplay.survision.ar/';
+
+/** Descarga el XML de la sesión actual. Devuelve true si se exportó. */
 function exportCurrentXml() {
     const session = AppState.getCurrentSession();
-    if (!session) return;
+    if (!session) return false;
     const clips = (session.clips || []).filter((c) => !c.is_open);
     if (!clips.length) {
         UI.toast(t('toast.noEvents'), 'error');
-        return;
+        return false;
     }
     const xml = ExportManager.generateXML({
         clips,
@@ -124,9 +127,10 @@ function exportCurrentXml() {
             label: UI.resolveTagLabel(b),
         })),
     });
-    if (!xml) return;
+    if (!xml) return false;
     ExportManager.download(xml, `${slugify(session.name) || 'sesion'}.xml`);
     UI.toast(t('toast.xmlExported'), 'success');
+    return true;
 }
 
 function wireHeader() {
@@ -253,6 +257,12 @@ function wireSession() {
     $('#btn-summary-copy')?.addEventListener('click', () => UI.copySummaryText());
     $('#btn-summary-share')?.addEventListener('click', () => UI.shareSummaryText());
     $('#btn-summary-csv')?.addEventListener('click', () => UI.downloadSummaryCsv());
+    $('#btn-summary-pro')?.addEventListener('click', () => {
+        // Mismo XML que "Exportar XML": Pro lo importa desde su menú.
+        if (!exportCurrentXml()) return;
+        window.open(PRO_APP_URL, '_blank', 'noopener');
+        UI.toast(t('toast.proOpened'), 'info');
+    });
     $('#btn-toggle-tag-editor')?.addEventListener('click', () => UI.openActiveBoardEditor());
     $('#btn-toggle-events')?.addEventListener('click', () => {
         const rail = $('#event-rail');
