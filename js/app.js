@@ -1,12 +1,12 @@
-import { applyTranslations, getLang, getSpeechLang, onLangChange, setLang, t } from './i18n.js?v=26';
-import { eventToTagHotkey } from './hotkeys.js?v=26';
-import { createVoiceTagController, isSpeechRecognitionSupported } from './voiceTagging.js?v=26';
-import { ExportManager } from './export.js?v=26';
-import { downloadBackup, importBackup } from './backup.js?v=26';
-import * as AppState from './state.js?v=26';
-import * as UI from './ui.js?v=26';
-import { getAllTemplates, parseTemplateJson, saveUserTemplate } from './templates.js?v=26';
-import { $, slugify } from './utils.js?v=26';
+import { applyTranslations, getLang, getSpeechLang, onLangChange, setLang, t } from './i18n.js?v=27';
+import { eventToTagHotkey } from './hotkeys.js?v=27';
+import { createVoiceTagController, isSpeechRecognitionSupported } from './voiceTagging.js?v=27';
+import { ExportManager } from './export.js?v=27';
+import { downloadBackup, importBackup } from './backup.js?v=27';
+import * as AppState from './state.js?v=27';
+import * as UI from './ui.js?v=27';
+import { getAllTemplates, parseTemplateJson, saveUserTemplate } from './templates.js?v=27';
+import { $, slugify } from './utils.js?v=27';
 
 let wakeLock = null;
 let clockTimer = null;

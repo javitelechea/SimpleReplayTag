@@ -1,6 +1,6 @@
-import { getBuiltinTagLabel, t } from './i18n.js?v=26';
-import { Storage } from './storage.js?v=26';
-import { cloneButtons, uid, slugify } from './utils.js?v=26';
+import { getBuiltinTagLabel, t } from './i18n.js?v=27';
+import { Storage } from './storage.js?v=27';
+import { cloneButtons, uid, slugify } from './utils.js?v=27';
 
 function hockeyButtons() {
     return [

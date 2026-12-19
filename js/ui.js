@@ -1,12 +1,12 @@
-import { t, resolveTagLabel } from './i18n.js?v=26';
+import { t, resolveTagLabel } from './i18n.js?v=27';
 import {
     formatHotkeyDisplay,
     getTagDisplayHotkey,
     isValidTagHotkey,
     normalizeStoredHotkey,
-} from './hotkeys.js?v=26';
-import * as AppState from './state.js?v=26';
-import { buildSummary, clipsToCsv, summaryToText } from './summary.js?v=26';
+} from './hotkeys.js?v=27';
+import * as AppState from './state.js?v=27';
+import { buildSummary, clipsToCsv, summaryToText } from './summary.js?v=27';
 import {
     deleteUserTemplate,
     duplicateTemplate,
@@ -15,11 +15,11 @@ import {
     getUserTemplates,
     getAllTemplates,
     saveUserTemplate,
-} from './templates.js?v=26';
+} from './templates.js?v=27';
 import {
     $, $$, cloneButtons, downloadBlob, escapeHtml, formatDateTime,
     formatTime, parseVoiceAliases, slugify, uid,
-} from './utils.js?v=26';
+} from './utils.js?v=27';
 
 const HOTKEY_OPTIONS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 

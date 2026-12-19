@@ -1,9 +1,9 @@
 /* ═══════════════════════════════════════════
    Simple Replay Tag — Backup (export / import JSON)
    ═══════════════════════════════════════════ */
-import { ExportManager } from './export.js?v=26';
-import { Storage } from './storage.js?v=26';
-import * as AppState from './state.js?v=26';
+import { ExportManager } from './export.js?v=27';
+import { Storage } from './storage.js?v=27';
+import * as AppState from './state.js?v=27';
 
 const BACKUP_APP = 'simple-replay-tag-backup';
 

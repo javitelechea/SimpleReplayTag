@@ -29,7 +29,7 @@ function buildAssets(v) {
   const list = [
     './', './index.html', `./css/index.css?v=${v}`,
     ...jsFiles.map((f) => `./js/${f}?v=${v}`),
-    './manifest.webmanifest', './assets/icon.svg', './assets/logo-arrow.svg',
+    './manifest.webmanifest', './assets/icon.svg', './assets/favicon.svg', './assets/logo-arrow.svg',
   ];
   return `const ASSETS = [\n${list.map((u) => `  '${u}',`).join('\n')}\n];`;
 }
