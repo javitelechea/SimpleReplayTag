@@ -204,6 +204,7 @@ input, select { font-family: inherit; }
 
 .home-actions { display: flex; flex-wrap: wrap; gap: var(--sp-sm); }
 
+.home-backup { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .session-list { display: flex; flex-direction: column; gap: 8px; }
 .session-item {
   display: flex;

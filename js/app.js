@@ -2,6 +2,7 @@ import { applyTranslations, getLang, getSpeechLang, onLangChange, setLang, t } f
 import { eventToTagHotkey } from './hotkeys.js';
 import { createVoiceTagController, isSpeechRecognitionSupported } from './voiceTagging.js';
 import { ExportManager } from './export.js';
+import { downloadBackup, importBackup } from './backup.js';
 import * as AppState from './state.js';
 import * as UI from './ui.js';
 import { getAllTemplates, parseTemplateJson, saveUserTemplate } from './templates.js';
@@ -91,8 +92,15 @@ function syncWakeLock() {
 
 function startClockTick() {
     stopClockTick();
+    let lastLiveSave = 0;
     clockTimer = setInterval(() => {
-        if (AppState.getView() === 'session') UI.renderClock();
+        if (AppState.getView() !== 'session') return;
+        UI.renderClock();
+        const now = Date.now();
+        if (now - lastLiveSave > 2000) {
+            lastLiveSave = now;
+            AppState.saveLive();
+        }
     }, 100);
 }
 
@@ -149,6 +157,23 @@ function wireHome() {
     });
     $('#btn-home-boards')?.addEventListener('click', () => UI.openButtonboards());
     $('#btn-home-edit-board')?.addEventListener('click', () => UI.openActiveBoardEditor());
+    $('#btn-backup-export')?.addEventListener('click', () => {
+        downloadBackup();
+        UI.toast(t('toast.backupSaved'), 'success');
+    });
+    $('#btn-backup-import')?.addEventListener('click', () => $('#input-backup-import').click());
+    $('#input-backup-import')?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+            const res = importBackup(await file.text());
+            UI.toast(t('toast.backupImported', res), 'success');
+            UI.renderHome();
+        } catch (_) {
+            UI.toast(t('toast.backupInvalid'), 'error');
+        }
+    });
     $('#home-session-list')?.addEventListener('click', (e) => {
         const openBtn = e.target.closest('.btn-open-session');
         const delBtn = e.target.closest('.btn-delete-session');
@@ -375,13 +400,29 @@ function subscribeState() {
         UI.renderEvents();
         UI.renderTagButtons();
     });
+    let lastSaveWarn = 0;
+    AppState.on('saveError', () => {
+        const now = Date.now();
+        if (now - lastSaveWarn < 8000) return;
+        lastSaveWarn = now;
+        UI.toast(t('toast.saveError'), 'error');
+    });
     AppState.on('clockChanged', () => {
         UI.renderClock();
         syncWakeLock();
     });
 }
 
+window.addEventListener('beforeunload', (e) => {
+    AppState.saveLive();
+    if (AppState.clockStatus() === 'running') {
+        e.preventDefault();
+        e.returnValue = '';
+    }
+});
+
 document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') AppState.saveLive();
     if (document.visibilityState === 'visible' && AppState.clockStatus() === 'running') requestWakeLock();
 });
 
@@ -403,4 +444,5 @@ export function initApp() {
     window.addEventListener('resize', syncBotoneraLayout);
     UI.renderViews();
     startClockTick();
+    syncWakeLock();
 }

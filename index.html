@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
-  <link rel="stylesheet" href="css/index.css?v=14" />
+  <link rel="stylesheet" href="css/index.css?v=15" />
 </head>
 <body>
   <header id="app-header">
@@ -47,6 +47,11 @@
         <div class="card">
           <h2 data-i18n="home.recentSessions">Últimas sesiones</h2>
           <div id="home-session-list" class="session-list"></div>
+          <div class="home-backup">
+            <button id="btn-backup-export" type="button" class="btn btn-sm btn-ghost" data-i18n="home.backupExport">Guardar respaldo</button>
+            <button id="btn-backup-import" type="button" class="btn btn-sm btn-ghost" data-i18n="home.backupImport">Restaurar respaldo</button>
+            <input id="input-backup-import" type="file" accept="application/json,.json" hidden />
+          </div>
         </div>
       </div>
     </section>
@@ -200,6 +205,6 @@
     <span data-i18n="voiceTag.listening">Escuchando… decí el nombre de la etiqueta</span>
   </div>
 
-  <script type="module" src="js/main.js?v=14"></script>
+  <script type="module" src="js/main.js?v=15"></script>
 </body>
 </html>

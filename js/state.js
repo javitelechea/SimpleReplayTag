@@ -25,11 +25,28 @@ function emit(event, payload) {
 }
 
 function persistSessions() {
-    Storage.setSessions(state.sessions);
+    const ok = Storage.setSessions(state.sessions);
+    if (!ok) emit('saveError');
+    return ok;
 }
 
 function persistBoard() {
-    Storage.setActiveBoard(state.activeBoard);
+    if (!Storage.setActiveBoard(state.activeBoard)) emit('saveError');
+}
+
+/** Guarda dónde está el reloj para poder retomar la sesión si la pestaña se recarga. */
+export function saveLive() {
+    const session = state.currentSession;
+    if (!session) {
+        Storage.setLive(null);
+        return;
+    }
+    Storage.setLive({
+        sessionId: session.id,
+        elapsedSec: clock.now(),
+        status: clockStatus(),
+        savedAt: Date.now(),
+    });
 }
 
 function persistCurrentSession() {
@@ -39,6 +56,7 @@ function persistCurrentSession() {
     if (idx >= 0) state.sessions[idx] = snapshot;
     else state.sessions.unshift(snapshot);
     persistSessions();
+    saveLive();
 }
 
 function serializeSession(session) {
@@ -115,6 +133,36 @@ export function initState() {
         state.activeBoard = cloneTemplate(hockey, hockey.name);
         persistBoard();
     }
+    restoreLiveSession();
+}
+
+/** Si la pestaña se recargó con una sesión abierta, vuelve a ella y sigue el reloj. */
+function restoreLiveSession() {
+    const live = Storage.getLive();
+    if (!live?.sessionId) return;
+    const found = state.sessions.find((s) => s.id === live.sessionId);
+    if (!found) {
+        Storage.setLive(null);
+        return;
+    }
+    state.currentSession = {
+        ...found,
+        clips: (found.clips || []).map((c) => ({ ...c })),
+        buttonsSnapshot: cloneButtons(found.buttonsSnapshot || []),
+    };
+    const wasRunning = live.status === 'running';
+    const gap = wasRunning ? Math.max(0, (Date.now() - (Number(live.savedAt) || Date.now())) / 1000) : 0;
+    const elapsed = (Number(live.elapsedSec) || 0) + gap;
+    clock.reset();
+    if (found.stoppedAt || live.status === 'stopped') {
+        clock.restore(elapsed, { stopped: true });
+    } else if (live.status === 'idle' && elapsed <= 0) {
+        // sesión creada pero sin iniciar: queda lista para Iniciar
+    } else {
+        clock.restore(elapsed, { paused: true });
+        if (wasRunning) clock.resume();
+    }
+    state.view = 'session';
 }
 
 export function setView(view) {
@@ -175,6 +223,7 @@ export function createSession({ name } = {}) {
     state.sessions.unshift(session);
     persistSessions();
     state.view = 'session';
+    saveLive();
     emit('sessionChanged', session);
     emit('viewChanged', 'session');
     return session;
@@ -194,6 +243,7 @@ export function openSession(id) {
         clock.restore(elapsed, { paused: !found.stoppedAt, stopped: !!found.stoppedAt });
     }
     state.view = 'session';
+    saveLive();
     emit('sessionChanged', state.currentSession);
     emit('viewChanged', 'session');
     return state.currentSession;
@@ -215,6 +265,7 @@ export function deleteSession(id) {
         emit('viewChanged', 'home');
     }
     persistSessions();
+    saveLive();
     emit('sessionsChanged', state.sessions);
 }
 
@@ -359,6 +410,24 @@ export function goHome() {
     clock.reset();
     state.tagEditMode = false;
     state.view = 'home';
+    saveLive();
     emit('viewChanged', 'home');
     emit('sessionsChanged', state.sessions);
+}
+
+/** Une sesiones importadas con las actuales (gana la más reciente por id). */
+export function mergeSessions(incoming) {
+    const byId = new Map(state.sessions.map((s) => [s.id, s]));
+    let added = 0;
+    for (const s of incoming) {
+        if (!s?.id || !Array.isArray(s.clips)) continue;
+        const prev = byId.get(s.id);
+        if (!prev) added++;
+        if (!prev || String(s.updatedAt || '') > String(prev.updatedAt || '')) byId.set(s.id, s);
+    }
+    state.sessions = [...byId.values()].sort((a, b) =>
+        String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || '')));
+    persistSessions();
+    emit('sessionsChanged', state.sessions);
+    return added;
 }

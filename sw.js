@@ -1,9 +1,9 @@
-const CACHE = 'srt-v14';
+const CACHE = 'srt-v15';
 const ASSETS = [
   './',
   './index.html',
-  './css/index.css?v=14',
-  './js/main.js?v=14',
+  './css/index.css?v=15',
+  './js/main.js?v=15',
   './js/app.js',
   './js/ui.js',
   './js/state.js',
@@ -13,6 +13,7 @@ const ASSETS = [
   './js/utils.js',
   './js/hotkeys.js',
   './js/export.js',
+  './js/backup.js',
   './js/voiceTagging.js',
   './js/sessionClock.js',
   './manifest.webmanifest',
@@ -32,12 +33,8 @@ self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    // No se recarga ninguna pestaña: una sesión en vivo no se debe interrumpir.
     await self.clients.claim();
-    const windows = await self.clients.matchAll({ type: 'window' });
-    await Promise.all(windows.map((client) => {
-      if (typeof client.navigate === 'function') return client.navigate(client.url);
-      return Promise.resolve();
-    }));
   })());
 });
 
